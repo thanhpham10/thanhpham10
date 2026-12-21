@@ -11,9 +11,9 @@
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,linux,bash,kali&theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,linux,bash,kali&theme=light" />
-  <img src="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,linux,bash,kali&theme=dark" height="40" alt="Ngôn ngữ & hệ thống" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,cpp,cs,java,go,rust,php,ruby,swift,kotlin,linux,bash,kali,powershell&perline=10&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,cpp,cs,java,go,rust,php,ruby,swift,kotlin,linux,bash,kali,powershell&perline=10&theme=light" />
+  <img src="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,cpp,cs,java,go,rust,php,ruby,swift,kotlin,linux,bash,kali,powershell&perline=10&theme=dark" alt="Ngôn ngữ lập trình & hệ thống" />
 </picture>
 
 <img src="./assets/line.svg" width="100%" alt="neon line" />
