@@ -33,4 +33,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --quiet README.md || (git add README.md && git commit -m "chore: cap nhat stats.log" && git push)
+          git diff --quiet README.md assets/dashboard.svg || (git add README.md assets/dashboard.svg && git commit -m "chore: cap nhat dashboard.svg" && git push)

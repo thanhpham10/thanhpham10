@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290" role="img" aria-label="Pham Van Thanh Neon Masterpiece">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070d"/>
+      <stop offset="50%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#061417"/>
+    </linearGradient>
+
+    <radialGradient id="sunGlow" cx="76%" cy="52%" r="42%">
+      <stop offset="0%" stop-color="#00ff88" stop-opacity="0.28"/>
+      <stop offset="38%" stop-color="#00e5ff" stop-opacity="0.14"/>
+      <stop offset="70%" stop-color="#ff2e97" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#05070d" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="leftGlow" cx="24%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.15"/>
+      <stop offset="55%" stop-color="#00ff88" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#05070d" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ff88"/>
+      <stop offset="45%" stop-color="#00e5ff"/>
+      <stop offset="85%" stop-color="#a8ffda"/>
+      <stop offset="100%" stop-color="#ff2e97"/>
+    </linearGradient>
+
+    <linearGradient id="horizon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ff88" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#00ff88" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#00e5ff" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#ff2e97" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ff2e97" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ff88"/>
+      <stop offset="50%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#ff2e97"/>
+    </linearGradient>
+
+    <linearGradient id="rainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00ff88" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00ff88" stop-opacity="0.22"/>
+      <stop offset="90%" stop-color="#00e5ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.22"/>
+    </pattern>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <filter id="ultraGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <clipPath id="clip"><rect x="0" y="0" width="900" height="290" rx="12"/></clipPath>
+    <clipPath id="cmdClip"><rect class="typeCmd" x="164" y="78" width="0" height="24"/></clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace; }
+
+    .rain { font-family: ui-monospace, Consolas, monospace; font-size: 12px; fill: url(#rainGrad); }
+    .r1 { animation: rfall 10s linear infinite; }
+    .r2 { animation: rfall 13s linear -4s infinite; }
+    .r3 { animation: rfall 9s linear -2s infinite; }
+    .r4 { animation: rfall 12s linear -6s infinite; }
+    @keyframes rfall {
+      0%   { transform: translateY(-200px); }
+      100% { transform: translateY(300px); }
+    }
+
+    .typeCmd { animation: tCmd 8s linear infinite; }
+    @keyframes tCmd {
+      0%, 5%    { width: 0px; }
+      20%       { width: 68px; }
+      94%       { width: 68px; }
+      97%, 100% { width: 0px; }
+    }
+
+    .curCmd { animation: cCmd 8s linear infinite; }
+    @keyframes cCmd {
+      0%, 5%    { transform: translateX(0px); opacity: 1; }
+      20%       { transform: translateX(58px); opacity: 1; }
+      24%       { transform: translateX(58px); opacity: 1; }
+      25%, 100% { transform: translateX(58px); opacity: 0; }
+    }
+
+    .reveal { opacity: 0; animation: rev 8s step-end infinite; }
+    @keyframes rev {
+      0%, 24%   { opacity: 0; }
+      25%, 94%  { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+
+    .glitchA { animation: gA 4.8s infinite; }
+    .glitchB { animation: gB 4.8s infinite; }
+    @keyframes gA {
+      0%, 89%, 100% { transform: translate(0, 0); opacity: 0; }
+      90% { transform: translate(-4px, -1px); opacity: 0.8; }
+      92% { transform: translate(3px, 1px); opacity: 0.5; }
+      94% { transform: translate(0, 0); opacity: 0; }
+    }
+    @keyframes gB {
+      0%, 88%, 100% { transform: translate(0, 0); opacity: 0; }
+      89% { transform: translate(4px, 1px); opacity: 0.8; }
+      91% { transform: translate(-3px, -1px); opacity: 0.5; }
+      93% { transform: translate(0, 0); opacity: 0; }
+    }
+
+    .spinCW   { transform-origin: 706px 146px; animation: cw 16s linear infinite; }
+    .spinCCW  { transform-origin: 706px 146px; animation: ccw 11s linear infinite; }
+    .spinFast { transform-origin: 706px 146px; animation: cw 6.5s linear infinite; }
+    @keyframes cw  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+    .corePulse { transform-origin: 706px 146px; animation: cp 2.4s ease-in-out infinite; }
+    @keyframes cp {
+      0%, 100% { transform: scale(0.9); opacity: 0.82; }
+      50%      { transform: scale(1.14); opacity: 1; }
+    }
+
+    .eq { transform-box: fill-box; transform-origin: bottom; animation: eqA 1.2s ease-in-out infinite alternate; }
+    @keyframes eqA {
+      0%   { transform: scaleY(0.18); }
+      100% { transform: scaleY(1); }
+    }
+
+    .blink { animation: bl 1.5s ease-in-out infinite; }
+    @keyframes bl { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  </style>
+
+  <g clip-path="url(#clip)">
+    <!-- Deep Cyber Sky + Auroras -->
+    <rect width="900" height="290" fill="url(#sky)"/>
+    <rect width="900" height="290" fill="url(#leftGlow)"/>
+    <rect width="900" height="290" fill="url(#sunGlow)"/>
+
+    <!-- Subtle Matrix Digital Rain -->
+    <g class="rain r1" transform="translate(38, 0)"><text y="20">0</text><text y="40">1</text><text y="60">A</text><text y="80">F</text><text y="100">1</text><text y="120">0</text><text y="140">E</text></g>
+    <g class="rain r2" transform="translate(520, 0)"><text y="15">1</text><text y="35">C</text><text y="55">0</text><text y="75">9</text><text y="95">F</text><text y="115">1</text><text y="135">B</text></g>
+    <g class="rain r3" transform="translate(850, 0)"><text y="25">F</text><text y="45">0</text><text y="65">1</text><text y="85">D</text><text y="105">0</text><text y="125">7</text><text y="145">1</text></g>
+    <g class="rain r4" transform="translate(465, 0)"><text y="10">0</text><text y="30">E</text><text y="50">1</text><text y="70">4</text><text y="90">A</text><text y="110">0</text></g>
+
+    <!-- 3D Perspective Neon Horizon Floor -->
+    <g stroke="#00e5ff" stroke-opacity="0.16" stroke-width="1">
+      <line x1="0" y1="234" x2="900" y2="234"/>
+      <line x1="0" y1="248" x2="900" y2="248"/>
+      <line x1="0" y1="266" x2="900" y2="266"/>
+      <line x1="450" y1="222" x2="-150" y2="290"/>
+      <line x1="450" y1="222" x2="40"   y2="290"/>
+      <line x1="450" y1="222" x2="220"  y2="290"/>
+      <line x1="450" y1="222" x2="360"  y2="290"/>
+      <line x1="450" y1="222" x2="540"  y2="290"/>
+      <line x1="450" y1="222" x2="680"  y2="290"/>
+      <line x1="450" y1="222" x2="860"  y2="290"/>
+      <line x1="450" y1="222" x2="1050" y2="290"/>
+    </g>
+    <rect x="0" y="221" width="900" height="2" fill="url(#horizon)" filter="url(#glow)"/>
+
+    <!-- Top Glass Bar -->
+    <rect x="0" y="0" width="900" height="36" fill="#080c14" fill-opacity="0.88"/>
+    <line x1="0" y1="36" x2="900" y2="36" stroke="#00ff88" stroke-opacity="0.22" stroke-width="1"/>
+    <circle cx="22" cy="18" r="5" fill="#ff5f56"/>
+    <circle cx="40" cy="18" r="5" fill="#ffbd2e"/>
+    <circle cx="58" cy="18" r="5" fill="#27c93f"/>
+    <text class="mono" x="80" y="22" font-size="11.5" fill="#8b949e">tp@github — zsh</text>
+    <circle class="blink" cx="826" cy="18" r="3.5" fill="#00ff88" filter="url(#glow)"/>
+    <text class="mono" x="880" y="22" text-anchor="end" font-size="11" fill="#00ff88" font-weight="700">ONLINE</text>
+
+    <!-- LEFT: Floating Neon Glass Card -->
+    <rect x="30" y="58" width="490" height="176" rx="10" fill="#0a0f18" fill-opacity="0.72" stroke="#00e5ff" stroke-opacity="0.28" stroke-width="1.2"/>
+    <path d="M 30 76 L 30 58 L 48 58" fill="none" stroke="#00ff88" stroke-width="2.2"/>
+    <path d="M 520 216 L 520 234 L 502 234" fill="none" stroke="#ff2e97" stroke-width="2.2"/>
+
+    <!-- Command Prompt -->
+    <text class="mono" x="52" y="96" font-size="15" font-weight="700">
+      <tspan fill="#00ff88">tp</tspan><tspan fill="#6e7681">@</tspan><tspan fill="#00e5ff">github</tspan><tspan fill="#e6edf3">:</tspan><tspan fill="#ff2e97">~</tspan><tspan fill="#e6edf3">$</tspan>
+    </text>
+    <g clip-path="url(#cmdClip)">
+      <text class="mono" x="164" y="96" font-size="15" font-weight="700" fill="#e6edf3">whoami</text>
+    </g>
+    <rect class="curCmd" x="164" y="82" width="8.5" height="16" fill="#00ff88"/>
+
+    <!-- Big Glitch-Neon Output: Pham Van Thanh -->
+    <g class="mono reveal" transform="translate(52, 154)">
+      <text class="glitchA" x="0" y="0" font-size="42" font-weight="900" letter-spacing="1.5" fill="#ff2e97">Pham Van Thanh</text>
+      <text class="glitchB" x="0" y="0" font-size="42" font-weight="900" letter-spacing="1.5" fill="#00e5ff">Pham Van Thanh</text>
+      <text x="0" y="0" font-size="42" font-weight="900" letter-spacing="1.5" fill="url(#nameGrad)" filter="url(#glow)">Pham Van Thanh</text>
+    </g>
+
+    <!-- Live Neon Spectrum Bars inside Glass Card -->
+    <g transform="translate(52, 182)" filter="url(#glow)">
+      <rect class="eq" x="0"   y="0" width="5" height="32" rx="2" fill="#00ff88" style="animation-delay:0.0s"/>
+      <rect class="eq" x="11"  y="0" width="5" height="20" rx="2" fill="#00e5ff" style="animation-delay:0.12s"/>
+      <rect class="eq" x="22"  y="0" width="5" height="36" rx="2" fill="#ff2e97" style="animation-delay:0.24s"/>
+      <rect class="eq" x="33"  y="0" width="5" height="16" rx="2" fill="#00ff88" style="animation-delay:0.36s"/>
+      <rect class="eq" x="44"  y="0" width="5" height="30" rx="2" fill="#00e5ff" style="animation-delay:0.48s"/>
+      <rect class="eq" x="55"  y="0" width="5" height="38" rx="2" fill="#00ff88" style="animation-delay:0.60s"/>
+      <rect class="eq" x="66"  y="0" width="5" height="22" rx="2" fill="#ff2e97" style="animation-delay:0.72s"/>
+      <rect class="eq" x="77"  y="0" width="5" height="34" rx="2" fill="#00e5ff" style="animation-delay:0.84s"/>
+      <rect class="eq" x="88"  y="0" width="5" height="18" rx="2" fill="#00ff88" style="animation-delay:0.96s"/>
+      <rect class="eq" x="99"  y="0" width="5" height="36" rx="2" fill="#00e5ff" style="animation-delay:0.18s"/>
+      <rect class="eq" x="110" y="0" width="5" height="26" rx="2" fill="#ff2e97" style="animation-delay:0.42s"/>
+      <rect class="eq" x="121" y="0" width="5" height="34" rx="2" fill="#00ff88" style="animation-delay:0.66s"/>
+      <rect class="eq" x="132" y="0" width="5" height="16" rx="2" fill="#00e5ff" style="animation-delay:0.90s"/>
+      <rect class="eq" x="143" y="0" width="5" height="30" rx="2" fill="#00ff88" style="animation-delay:0.30s"/>
+      <rect class="eq" x="154" y="0" width="5" height="38" rx="2" fill="#ff2e97" style="animation-delay:0.54s"/>
+      <rect class="eq" x="165" y="0" width="5" height="24" rx="2" fill="#00e5ff" style="animation-delay:0.78s"/>
+      <rect class="eq" x="176" y="0" width="5" height="32" rx="2" fill="#00ff88" style="animation-delay:1.02s"/>
+      <rect class="eq" x="187" y="0" width="5" height="18" rx="2" fill="#00e5ff" style="animation-delay:0.22s"/>
+    </g>
+
+    <!-- RIGHT: 3D Gyroscopic Holographic Core -->
+    <g filter="url(#glow)">
+      <circle class="spinCW" cx="706" cy="146" r="94" fill="none" stroke="url(#arcGrad)" stroke-width="2" stroke-dasharray="26 12 8 12" opacity="0.88"/>
+      <circle class="spinCCW" cx="706" cy="146" r="76" fill="none" stroke="#00e5ff" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="50 20 12 20"/>
+      <circle class="spinFast" cx="706" cy="146" r="56" fill="none" stroke="#ff2e97" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="16 14"/>
+
+      <!-- 3 Tilted Orbits with Satellites -->
+      <g class="spinCW">
+        <ellipse cx="706" cy="146" rx="86" ry="28" fill="none" stroke="#00ff88" stroke-opacity="0.6" stroke-width="1.5" transform="rotate(28 706 146)"/>
+        <circle cx="782" cy="186" r="4" fill="#00ff88"/>
+      </g>
+      <g class="spinCCW">
+        <ellipse cx="706" cy="146" rx="86" ry="28" fill="none" stroke="#00e5ff" stroke-opacity="0.65" stroke-width="1.5" transform="rotate(-28 706 146)"/>
+        <circle cx="630" cy="186" r="4" fill="#00e5ff"/>
+      </g>
+      <g class="spinFast">
+        <ellipse cx="706" cy="146" rx="64" ry="20" fill="none" stroke="#ff2e97" stroke-opacity="0.6" stroke-width="1.3" transform="rotate(90 706 146)"/>
+        <circle cx="706" cy="82" r="3.5" fill="#ff2e97"/>
+      </g>
+
+      <!-- Pulsing Core -->
+      <circle class="corePulse" cx="706" cy="146" r="28" fill="#00ff88" fill-opacity="0.16" stroke="#00ff88" stroke-width="2" filter="url(#ultraGlow)"/>
+      <text class="mono" x="706" y="153" text-anchor="middle" font-size="18" font-weight="900" fill="#e6edf3" letter-spacing="2">TP</text>
+    </g>
+
+    <rect width="900" height="290" fill="url(#scan)"/>
+    <rect x="0.5" y="0.5" width="899" height="289" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
+  </g>
+</svg>
