@@ -50,9 +50,18 @@ function formatTimestampVN(date = new Date()) {
   return `${vn.getUTCFullYear()}-${pad(vn.getUTCMonth() + 1)}-${pad(vn.getUTCDate())} ${pad(vn.getUTCHours())}:${pad(vn.getUTCMinutes())} +07`;
 }
 
+const C = {
+  reset: "\u001b[0m",
+  boldGreen: "\u001b[1;32m",
+  green: "\u001b[32m",
+  dim: "\u001b[90m",
+};
+
 function makeBar(ratio, width = 20) {
   const filled = Math.round(ratio * width);
-  return `[${"█".repeat(filled)}${"░".repeat(width - filled)}]`;
+  const done = `${C.boldGreen}${"█".repeat(filled)}${C.reset}`;
+  const rest = `${C.dim}${"░".repeat(width - filled)}${C.reset}`;
+  return `${C.dim}[${C.reset}${done}${rest}${C.dim}]${C.reset}`;
 }
 
 function replaceBlock(content, marker, replacement) {
@@ -130,45 +139,47 @@ async function main() {
   const publicRepos = u.allPublicRepos.totalCount;
   const followers = u.followers.totalCount;
 
+  const prompt = `${C.boldGreen}tp@github${C.reset}:${C.green}~${C.reset}$`;
+
   const fetchBlock = [
-    "```text",
-    "tp@github:~$ whoami",
-    USERNAME,
+    "```ansi",
+    `${prompt} whoami`,
+    `${C.boldGreen}${USERNAME}${C.reset}`,
     "",
-    "tp@github:~$ fastfetch --minimal",
-    "  _____ ____      tp@github",
-    " |_   _|  _ \\     ───────────────────────────────",
-    "   | | | |_) |    vai trò   : Full-stack & AI Builder",
-    `   | | |  __/     ngôn ngữ  : ${top3}`,
-    `   |_| |_|        uptime    : ${uptime}`,
-    `                  đóng góp  : ${contribs} trong năm qua`,
-    `                  kho mã    : ${publicRepos} công khai`,
-    "                  trạng thái: đang code & thử nghiệm",
+    `${prompt} fastfetch --minimal`,
+    `${C.boldGreen}  _____ ____ ${C.reset}     ${C.boldGreen}tp${C.reset}@${C.green}github${C.reset}`,
+    `${C.boldGreen} |_   _|  _ \\${C.reset}     ${C.dim}───────────────────────────────${C.reset}`,
+    `${C.boldGreen}   | | | |_) |${C.reset}    ${C.green}vai trò   ${C.dim}:${C.reset} Full-stack & AI Builder`,
+    `${C.boldGreen}   | | |  __/ ${C.reset}    ${C.green}ngôn ngữ  ${C.dim}:${C.reset} ${top3}`,
+    `${C.boldGreen}   |_| |_|    ${C.reset}    ${C.green}uptime    ${C.dim}:${C.reset} ${uptime}`,
+    `                  ${C.green}đóng góp  ${C.dim}:${C.reset} ${C.boldGreen}${contribs}${C.reset} trong năm qua`,
+    `                  ${C.green}kho mã    ${C.dim}:${C.reset} ${C.boldGreen}${publicRepos}${C.reset} công khai`,
+    `                  ${C.green}trạng thái${C.dim}:${C.reset} ${C.boldGreen}●${C.reset} đang code & thử nghiệm`,
     "",
-    "tp@github:~$ ls -la ~",
-    "-rw-r--r--  tp  about.txt",
-    "-rw-r--r--  tp  stats.log",
+    `${prompt} ls -la ~`,
+    `${C.dim}-rw-r--r--  tp${C.reset}  ${C.green}about.txt${C.reset}`,
+    `${C.dim}-rw-r--r--  tp${C.reset}  ${C.green}stats.log${C.reset}`,
     "```",
   ].join("\n");
 
   const langLines = sortedLangs.map(([name, bytes]) => {
     const ratio = bytes / totalBytes;
     const pct = (ratio * 100).toFixed(1).padStart(5, " ");
-    return `  ${name.padEnd(13, " ")} ${makeBar(ratio)} ${pct}%`;
+    return `  ${name.padEnd(13, " ")} ${makeBar(ratio)} ${C.green}${pct}%${C.reset}`;
   });
 
   const statsBlock = [
-    "```text",
-    `# cập nhật: ${formatTimestampVN()}`,
+    "```ansi",
+    `${C.dim}# cập nhật: ${formatTimestampVN()}${C.reset}`,
     "",
-    "tổng quan",
-    `  kho mã công khai  : ${publicRepos}`,
-    `  đóng góp (1 năm)  : ${contribs}`,
-    `  commit (1 năm)    : ${commits}`,
-    `  lượt sao          : ${totalStars}`,
-    `  người theo dõi    : ${followers}`,
+    `${C.boldGreen}tổng quan${C.reset}`,
+    `  ${C.dim}kho mã công khai  :${C.reset} ${C.boldGreen}${publicRepos}${C.reset}`,
+    `  ${C.dim}đóng góp (1 năm)  :${C.reset} ${C.boldGreen}${contribs}${C.reset}`,
+    `  ${C.dim}commit (1 năm)    :${C.reset} ${C.boldGreen}${commits}${C.reset}`,
+    `  ${C.dim}lượt sao          :${C.reset} ${totalStars}`,
+    `  ${C.dim}người theo dõi    :${C.reset} ${followers}`,
     "",
-    "ngôn ngữ chính",
+    `${C.boldGreen}ngôn ngữ chính${C.reset}`,
     ...langLines,
     "```",
   ].join("\n");
