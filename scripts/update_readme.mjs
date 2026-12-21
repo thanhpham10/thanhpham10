@@ -154,7 +154,7 @@ async function main() {
       "powershell",
     ]),
   ];
-  const iconQuery = iconSlugs.join(",");
+  const iconQuery = iconSlugs.join("%2C");
 
   const langLines = sortedLangs.slice(0, 5).map(([name, bytes], idx) => {
     const ratio = bytes / totalBytes;

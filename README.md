@@ -11,9 +11,9 @@
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,cpp,cs,java,go,rust,php,ruby,swift,kotlin,linux,bash,kali,powershell&perline=10&theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,cpp,cs,java,go,rust,php,ruby,swift,kotlin,linux,bash,kali,powershell&perline=10&theme=light" />
-  <img src="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,cpp,cs,java,go,rust,php,ruby,swift,kotlin,linux,bash,kali,powershell&perline=10&theme=dark" alt="Ngôn ngữ lập trình & hệ thống" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts%2Cjs%2Clatex%2Chtml%2Cpy%2Ccss%2Cc%2Ccpp%2Ccs%2Cjava%2Cgo%2Crust%2Cphp%2Cruby%2Cswift%2Ckotlin%2Clinux%2Cbash%2Ckali%2Cpowershell&perline=10&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts%2Cjs%2Clatex%2Chtml%2Cpy%2Ccss%2Cc%2Ccpp%2Ccs%2Cjava%2Cgo%2Crust%2Cphp%2Cruby%2Cswift%2Ckotlin%2Clinux%2Cbash%2Ckali%2Cpowershell&perline=10&theme=light" />
+  <img src="https://skillicons.dev/icons?i=ts%2Cjs%2Clatex%2Chtml%2Cpy%2Ccss%2Cc%2Ccpp%2Ccs%2Cjava%2Cgo%2Crust%2Cphp%2Cruby%2Cswift%2Ckotlin%2Clinux%2Cbash%2Ckali%2Cpowershell&perline=10&theme=dark" alt="Ngôn ngữ lập trình & hệ thống" />
 </picture>
 
 <img src="./assets/line.svg" width="100%" alt="neon line" />
