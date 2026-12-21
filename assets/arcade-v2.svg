@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 165" width="900" height="165" role="img" aria-label="Neon Arcade Arena">
+  <defs>
+    <linearGradient id="abg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070a10"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <filter id="aglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="agrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#00e5ff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <clipPath id="aclip">
+      <rect x="0" y="0" width="900" height="165" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .ufo { animation: ufoFly 11s linear infinite; }
+    @keyframes ufoFly {
+      0%   { transform: translateX(-80px); }
+      100% { transform: translateX(960px); }
+    }
+
+    .fleet1 { animation: march1 5.5s ease-in-out infinite; }
+    .fleet2 { animation: march2 5.5s ease-in-out infinite; }
+    @keyframes march1 {
+      0%, 100% { transform: translateX(0px); }
+      50%      { transform: translateX(85px); }
+    }
+    @keyframes march2 {
+      0%, 100% { transform: translateX(85px); }
+      50%      { transform: translateX(0px); }
+    }
+
+    .ship { animation: glide 7s ease-in-out infinite; }
+    @keyframes glide {
+      0%   { transform: translateX(110px); }
+      22%  { transform: translateX(460px); }
+      48%  { transform: translateX(740px); }
+      74%  { transform: translateX(280px); }
+      100% { transform: translateX(110px); }
+    }
+
+    .bolt1 { animation: fire 1.2s linear infinite; }
+    .bolt2 { animation: fire 1.2s linear -0.6s infinite; }
+    @keyframes fire {
+      0%   { transform: translateY(0px); opacity: 1; }
+      82%  { transform: translateY(-92px); opacity: 1; }
+      90%  { transform: translateY(-100px); opacity: 0; }
+      100% { transform: translateY(0px); opacity: 0; }
+    }
+
+    .boom1 { transform-box: fill-box; transform-origin: center; animation: boom 1.2s ease-out infinite; }
+    .boom2 { transform-box: fill-box; transform-origin: center; animation: boom 1.2s ease-out -0.6s infinite; }
+    @keyframes boom {
+      0%, 74%  { opacity: 0; transform: scale(0.3); }
+      82%      { opacity: 1; transform: scale(1.4); }
+      96%, 100%{ opacity: 0; transform: scale(2); }
+    }
+
+    .starFall { animation: fall 7s linear infinite; }
+    .starFall2 { animation: fall 11s linear -4s infinite; }
+    @keyframes fall {
+      0%   { transform: translateY(-20px); opacity: 0.2; }
+      20%  { opacity: 0.9; }
+      85%  { opacity: 0.8; }
+      100% { transform: translateY(175px); opacity: 0; }
+    }
+  </style>
+
+  <g clip-path="url(#aclip)">
+    <rect width="900" height="165" fill="url(#abg)"/>
+    <rect width="900" height="165" fill="url(#agrid)"/>
+
+    <!-- Parallax Starfield -->
+    <g class="starFall" fill="#00e5ff">
+      <circle cx="65" cy="10" r="1.2"/><circle cx="215" cy="40" r="1.4"/><circle cx="385" cy="18" r="1.1"/>
+      <circle cx="560" cy="30" r="1.3"/><circle cx="725" cy="12" r="1.2"/><circle cx="845" cy="45" r="1.4"/>
+    </g>
+    <g class="starFall2" fill="#00ff88">
+      <circle cx="130" cy="25" r="1"/><circle cx="300" cy="5" r="1.2"/><circle cx="480" cy="42" r="1"/>
+      <circle cx="640" cy="20" r="1.1"/><circle cx="790" cy="32" r="1"/>
+    </g>
+
+    <!-- Arcade Top HUD -->
+    <g class="mono" font-size="11" font-weight="700" letter-spacing="1.5">
+      <text x="18" y="20" fill="#00ff88">1UP <tspan fill="#e6edf3">099420</tspan></text>
+      <text x="450" y="20" text-anchor="middle" fill="#00e5ff">HI-SCORE <tspan fill="#f2cc60">999999</tspan></text>
+      <text x="882" y="20" text-anchor="end" fill="#ff2e97">♥ ♥ ♥</text>
+    </g>
+
+    <!-- Neon Mothership UFO -->
+    <g class="ufo" transform="translate(0, 28)" filter="url(#aglow)">
+      <rect x="14" y="0" width="20" height="4" fill="#ff2e97"/>
+      <rect x="8" y="4" width="32" height="4" fill="#ff2e97"/>
+      <rect x="2" y="8" width="44" height="5" fill="#f2cc60"/>
+      <rect x="10" y="13" width="6" height="3" fill="#00e5ff"/>
+      <rect x="21" y="13" width="6" height="3" fill="#00ff88"/>
+      <rect x="32" y="13" width="6" height="3" fill="#00e5ff"/>
+    </g>
+
+    <!-- Invaders Row 1 -->
+    <g class="fleet1" filter="url(#aglow)">
+      <g transform="translate(80, 52)" fill="#00ff88">
+        <rect x="6" y="0" width="4" height="4"/><rect x="18" y="0" width="4" height="4"/>
+        <rect x="10" y="4" width="8" height="4"/><rect x="6" y="8" width="16" height="4"/>
+        <rect x="2" y="12" width="6" height="4"/><rect x="12" y="12" width="4" height="4"/><rect x="20" y="12" width="6" height="4"/>
+        <rect x="2" y="16" width="24" height="4"/><rect x="6" y="20" width="4" height="4"/><rect x="18" y="20" width="4" height="4"/>
+      </g>
+      <g transform="translate(215, 52)" fill="#00e5ff">
+        <rect x="6" y="0" width="4" height="4"/><rect x="18" y="0" width="4" height="4"/>
+        <rect x="10" y="4" width="8" height="4"/><rect x="6" y="8" width="16" height="4"/>
+        <rect x="2" y="12" width="6" height="4"/><rect x="12" y="12" width="4" height="4"/><rect x="20" y="12" width="6" height="4"/>
+        <rect x="2" y="16" width="24" height="4"/><rect x="6" y="20" width="4" height="4"/><rect x="18" y="20" width="4" height="4"/>
+      </g>
+      <g transform="translate(350, 52)" fill="#ff2e97">
+        <rect x="6" y="0" width="4" height="4"/><rect x="18" y="0" width="4" height="4"/>
+        <rect x="10" y="4" width="8" height="4"/><rect x="6" y="8" width="16" height="4"/>
+        <rect x="2" y="12" width="6" height="4"/><rect x="12" y="12" width="4" height="4"/><rect x="20" y="12" width="6" height="4"/>
+        <rect x="2" y="16" width="24" height="4"/><rect x="6" y="20" width="4" height="4"/><rect x="18" y="20" width="4" height="4"/>
+      </g>
+      <g transform="translate(485, 52)" fill="#f2cc60">
+        <rect x="6" y="0" width="4" height="4"/><rect x="18" y="0" width="4" height="4"/>
+        <rect x="10" y="4" width="8" height="4"/><rect x="6" y="8" width="16" height="4"/>
+        <rect x="2" y="12" width="6" height="4"/><rect x="12" y="12" width="4" height="4"/><rect x="20" y="12" width="6" height="4"/>
+        <rect x="2" y="16" width="24" height="4"/><rect x="6" y="20" width="4" height="4"/><rect x="18" y="20" width="4" height="4"/>
+      </g>
+      <g transform="translate(620, 52)" fill="#00ff88">
+        <rect x="6" y="0" width="4" height="4"/><rect x="18" y="0" width="4" height="4"/>
+        <rect x="10" y="4" width="8" height="4"/><rect x="6" y="8" width="16" height="4"/>
+        <rect x="2" y="12" width="6" height="4"/><rect x="12" y="12" width="4" height="4"/><rect x="20" y="12" width="6" height="4"/>
+        <rect x="2" y="16" width="24" height="4"/><rect x="6" y="20" width="4" height="4"/><rect x="18" y="20" width="4" height="4"/>
+      </g>
+      <g transform="translate(745, 52)" fill="#00e5ff">
+        <rect x="6" y="0" width="4" height="4"/><rect x="18" y="0" width="4" height="4"/>
+        <rect x="10" y="4" width="8" height="4"/><rect x="6" y="8" width="16" height="4"/>
+        <rect x="2" y="12" width="6" height="4"/><rect x="12" y="12" width="4" height="4"/><rect x="20" y="12" width="6" height="4"/>
+        <rect x="2" y="16" width="24" height="4"/><rect x="6" y="20" width="4" height="4"/><rect x="18" y="20" width="4" height="4"/>
+      </g>
+    </g>
+
+    <!-- Invaders Row 2 -->
+    <g class="fleet2" filter="url(#aglow)">
+      <g transform="translate(145, 84)" fill="#ff2e97">
+        <rect x="8" y="0" width="12" height="4"/><rect x="4" y="4" width="20" height="4"/>
+        <rect x="0" y="8" width="8" height="4"/><rect x="12" y="8" width="4" height="4"/><rect x="20" y="8" width="8" height="4"/>
+        <rect x="0" y="12" width="28" height="4"/><rect x="4" y="16" width="4" height="4"/><rect x="20" y="16" width="4" height="4"/>
+      </g>
+      <g transform="translate(285, 84)" fill="#00ff88">
+        <rect x="8" y="0" width="12" height="4"/><rect x="4" y="4" width="20" height="4"/>
+        <rect x="0" y="8" width="8" height="4"/><rect x="12" y="8" width="4" height="4"/><rect x="20" y="8" width="8" height="4"/>
+        <rect x="0" y="12" width="28" height="4"/><rect x="4" y="16" width="4" height="4"/><rect x="20" y="16" width="4" height="4"/>
+      </g>
+      <g transform="translate(420, 84)" fill="#00e5ff">
+        <rect x="8" y="0" width="12" height="4"/><rect x="4" y="4" width="20" height="4"/>
+        <rect x="0" y="8" width="8" height="4"/><rect x="12" y="8" width="4" height="4"/><rect x="20" y="8" width="8" height="4"/>
+        <rect x="0" y="12" width="28" height="4"/><rect x="4" y="16" width="4" height="4"/><rect x="20" y="16" width="4" height="4"/>
+      </g>
+      <g transform="translate(555, 84)" fill="#f2cc60">
+        <rect x="8" y="0" width="12" height="4"/><rect x="4" y="4" width="20" height="4"/>
+        <rect x="0" y="8" width="8" height="4"/><rect x="12" y="8" width="4" height="4"/><rect x="20" y="8" width="8" height="4"/>
+        <rect x="0" y="12" width="28" height="4"/><rect x="4" y="16" width="4" height="4"/><rect x="20" y="16" width="4" height="4"/>
+      </g>
+      <g transform="translate(685, 84)" fill="#ff2e97">
+        <rect x="8" y="0" width="12" height="4"/><rect x="4" y="4" width="20" height="4"/>
+        <rect x="0" y="8" width="8" height="4"/><rect x="12" y="8" width="4" height="4"/><rect x="20" y="8" width="8" height="4"/>
+        <rect x="0" y="12" width="28" height="4"/><rect x="4" y="16" width="4" height="4"/><rect x="20" y="16" width="4" height="4"/>
+      </g>
+    </g>
+
+    <!-- 3 Neon Shield Bunkers -->
+    <g fill="#00ff88" fill-opacity="0.32" stroke="#00ff88" stroke-opacity="0.7" stroke-width="1">
+      <path d="M 160 124 L 170 116 L 204 116 L 214 124 L 214 132 L 198 132 L 194 126 L 180 126 L 176 132 L 160 132 Z"/>
+      <path d="M 423 124 L 433 116 L 467 116 L 477 124 L 477 132 L 461 132 L 457 126 L 443 126 L 439 132 L 423 132 Z"/>
+      <path d="M 686 124 L 696 116 L 730 116 L 740 124 L 740 132 L 724 132 L 720 126 L 706 126 L 702 132 L 686 132 Z"/>
+    </g>
+
+    <!-- Dual-Cannon Neon Fighter -->
+    <g class="ship" filter="url(#aglow)">
+      <rect class="bolt1" x="6"  y="134" width="3" height="12" rx="1.5" fill="#00e5ff"/>
+      <rect class="bolt2" x="25" y="134" width="3" height="12" rx="1.5" fill="#00ff88"/>
+      <circle class="boom1" cx="7.5"  cy="56" r="5" fill="none" stroke="#ff2e97" stroke-width="1.6"/>
+      <circle class="boom2" cx="26.5" cy="56" r="5" fill="none" stroke="#00ff88" stroke-width="1.6"/>
+      <g transform="translate(0, 138)">
+        <rect x="15" y="0" width="4" height="5" fill="#00e5ff"/>
+        <rect x="6"  y="5" width="3" height="4" fill="#ff2e97"/>
+        <rect x="25" y="5" width="3" height="4" fill="#ff2e97"/>
+        <rect x="11" y="5" width="12" height="5" fill="#00ff88"/>
+        <rect x="4"  y="10" width="26" height="5" fill="#00ff88"/>
+        <rect x="0"  y="15" width="34" height="4" fill="#00e5ff"/>
+      </g>
+    </g>
+
+    <rect x="0.5" y="0.5" width="899" height="164" rx="10" fill="none" stroke="#30363d" stroke-width="1"/>
+  </g>
+</svg>

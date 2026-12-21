@@ -174,7 +174,7 @@ async function main() {
   const prompt = `${C.green}tp${C.dim}@${C.cyan}github${C.reset}:${C.magenta}~${C.reset}$`;
 
   const mainBlock = [
-    `<img src="./assets/whoami.svg" width="100%" alt="tp@github whoami" />`,
+    `<img src="./assets/hero-deck.svg" width="100%" alt="Pham Van Thanh Cyber-Deck" />`,
     "",
     "```ansi",
     `${C.magenta}▸ ngôn ngữ${C.reset}`,
@@ -187,7 +187,7 @@ async function main() {
     `  <img src="https://skillicons.dev/icons?i=${iconQuery}&perline=10&theme=dark" alt="Ngôn ngữ lập trình & hệ thống" />`,
     "</picture>",
     "",
-    `<img src="./assets/arcade.svg" width="100%" alt="Neon Space Invaders" />`,
+    `<img src="./assets/arcade-v2.svg" width="100%" alt="Neon Arcade Arena" />`,
     "",
     "```ansi",
     `${C.cyan}▸ dự án${C.reset}`,

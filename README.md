@@ -1,5 +1,5 @@
 <!-- PROFILE:START -->
-<img src="./assets/whoami.svg" width="100%" alt="tp@github whoami" />
+<img src="./assets/hero-deck.svg" width="100%" alt="Pham Van Thanh Cyber-Deck" />
 
 ```ansi
 [1;35m▸ ngôn ngữ[0m
@@ -16,7 +16,7 @@
   <img src="https://skillicons.dev/icons?i=ts%2Cjs%2Clatex%2Chtml%2Cpy%2Ccss%2Cc%2Ccpp%2Ccs%2Cjava%2Cgo%2Crust%2Cphp%2Cruby%2Cswift%2Ckotlin%2Clinux%2Cbash%2Ckali%2Cpowershell&perline=10&theme=dark" alt="Ngôn ngữ lập trình & hệ thống" />
 </picture>
 
-<img src="./assets/arcade.svg" width="100%" alt="Neon Space Invaders" />
+<img src="./assets/arcade-v2.svg" width="100%" alt="Neon Arcade Arena" />
 
 ```ansi
 [1;36m▸ dự án[0m

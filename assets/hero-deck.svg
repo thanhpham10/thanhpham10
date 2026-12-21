@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="Pham Van Thanh Cyber-Deck">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="55%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#091518"/>
+    </linearGradient>
+
+    <radialGradient id="auroraL" cx="22%" cy="45%" r="48%">
+      <stop offset="0%" stop-color="#00ff88" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#00e5ff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="auroraR" cx="78%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#ff2e97" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ff88"/>
+      <stop offset="55%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#a8ffda"/>
+    </linearGradient>
+
+    <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ff88"/>
+      <stop offset="50%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#ff2e97"/>
+    </linearGradient>
+
+    <linearGradient id="ringGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#00ff88" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="0.85" fill="#00ff88" fill-opacity="0.14"/>
+    </pattern>
+
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.2"/>
+    </pattern>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="bigGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="900" height="250" rx="10"/>
+    </clipPath>
+
+    <clipPath id="cmdClip">
+      <rect class="typeCmd" x="148" y="64" width="0" height="24"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace; }
+
+    .typeCmd { animation: typeWhoami 8s linear infinite; }
+    @keyframes typeWhoami {
+      0%, 5%     { width: 0px; }
+      20%        { width: 68px; }
+      94%        { width: 68px; }
+      97%, 100%  { width: 0px; }
+    }
+
+    .curCmd { animation: curMove 8s linear infinite; }
+    @keyframes curMove {
+      0%, 5%     { transform: translateX(0px); opacity: 1; }
+      20%        { transform: translateX(58px); opacity: 1; }
+      24%        { transform: translateX(58px); opacity: 1; }
+      25%, 100%  { transform: translateX(58px); opacity: 0; }
+    }
+
+    .reveal { opacity: 0; animation: showName 8s step-end infinite; }
+    @keyframes showName {
+      0%, 24%    { opacity: 0; }
+      25%, 94%   { opacity: 1; }
+      95%, 100%  { opacity: 0; }
+    }
+
+    .glitch { animation: gShift 5s infinite; }
+    @keyframes gShift {
+      0%, 88%, 100% { transform: translate(0, 0); opacity: 0; }
+      89% { transform: translate(-3px, -1px); opacity: 0.75; }
+      91% { transform: translate(3px, 1px); opacity: 0.55; }
+      93% { transform: translate(0, 0); opacity: 0; }
+    }
+
+    .spinCW  { transform-origin: 705px 128px; animation: cw 14s linear infinite; }
+    .spinCCW { transform-origin: 705px 128px; animation: ccw 10s linear infinite; }
+    .spinFast{ transform-origin: 705px 128px; animation: cw 6s linear infinite; }
+    @keyframes cw  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+    .pulseCore { transform-origin: 705px 128px; animation: pCore 2.6s ease-in-out infinite; }
+    @keyframes pCore {
+      0%, 100% { transform: scale(0.92); opacity: 0.85; }
+      50%      { transform: scale(1.12); opacity: 1; }
+    }
+
+    .eq { transform-box: fill-box; transform-origin: bottom; animation: eqAnim 1.4s ease-in-out infinite alternate; }
+    @keyframes eqAnim {
+      0%   { transform: scaleY(0.22); }
+      100% { transform: scaleY(1); }
+    }
+
+    .dotBlink { animation: blink 1.6s ease-in-out infinite; }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.25; }
+    }
+
+    .sweep { animation: scanSweep 6s ease-in-out infinite; }
+    @keyframes scanSweep {
+      0%   { transform: translateY(0px); opacity: 0; }
+      10%  { opacity: 0.45; }
+      90%  { opacity: 0.45; }
+      100% { transform: translateY(248px); opacity: 0; }
+    }
+  </style>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Background -->
+    <rect width="900" height="250" fill="url(#bg)"/>
+    <rect width="900" height="250" fill="url(#dotGrid)"/>
+    <rect width="900" height="250" fill="url(#auroraL)"/>
+    <rect width="900" height="250" fill="url(#auroraR)"/>
+
+    <!-- Radar scanline -->
+    <rect class="sweep" x="0" y="0" width="900" height="1.5" fill="#00e5ff"/>
+
+    <!-- Top Terminal Bar -->
+    <rect x="0" y="0" width="900" height="34" fill="#0b0f17" fill-opacity="0.85"/>
+    <line x1="0" y1="34" x2="900" y2="34" stroke="#30363d" stroke-width="1"/>
+    <circle cx="20" cy="17" r="5" fill="#ff5f56"/>
+    <circle cx="38" cy="17" r="5" fill="#ffbd2e"/>
+    <circle cx="56" cy="17" r="5" fill="#27c93f"/>
+    <text class="mono" x="78" y="21" font-size="11.5" fill="#8b949e">tp@github — zsh</text>
+    <g class="mono" font-size="11" text-anchor="end">
+      <circle class="dotBlink" cx="826" cy="17" r="3.5" fill="#00ff88" filter="url(#glow)"/>
+      <text x="882" y="21" fill="#00ff88">ONLINE</text>
+    </g>
+
+    <!-- LEFT: Terminal whoami -> Pham Van Thanh -->
+    <g class="mono" transform="translate(36, 82)">
+      <text x="0" y="0" font-size="15" font-weight="700">
+        <tspan fill="#00ff88">tp</tspan><tspan fill="#6e7681">@</tspan><tspan fill="#00e5ff">github</tspan><tspan fill="#e6edf3">:</tspan><tspan fill="#ff2e97">~</tspan><tspan fill="#e6edf3">$</tspan>
+      </text>
+    </g>
+    <g clip-path="url(#cmdClip)">
+      <text class="mono" x="148" y="82" font-size="15" font-weight="700" fill="#e6edf3">whoami</text>
+    </g>
+    <rect class="curCmd" x="148" y="68" width="8.5" height="16" fill="#00ff88"/>
+
+    <!-- Big Neon Output Name -->
+    <g class="mono reveal" transform="translate(36, 138)">
+      <text class="glitch" x="0" y="0" font-size="40" font-weight="800" letter-spacing="1.5" fill="#ff2e97">Pham Van Thanh</text>
+      <text x="0" y="0" font-size="40" font-weight="800" letter-spacing="1.5" fill="url(#nameGrad)" filter="url(#glow)">Pham Van Thanh</text>
+    </g>
+
+    <!-- Neon Waveform Equalizer (pure visual, zero prose) -->
+    <g transform="translate(36, 178)" filter="url(#glow)">
+      <rect class="eq" x="0"   y="0" width="5" height="36" rx="2" fill="#00ff88" style="animation-delay:0.0s"/>
+      <rect class="eq" x="11"  y="0" width="5" height="24" rx="2" fill="#00e5ff" style="animation-delay:0.15s"/>
+      <rect class="eq" x="22"  y="0" width="5" height="42" rx="2" fill="#00ff88" style="animation-delay:0.3s"/>
+      <rect class="eq" x="33"  y="0" width="5" height="18" rx="2" fill="#ff2e97" style="animation-delay:0.45s"/>
+      <rect class="eq" x="44"  y="0" width="5" height="34" rx="2" fill="#00e5ff" style="animation-delay:0.6s"/>
+      <rect class="eq" x="55"  y="0" width="5" height="44" rx="2" fill="#00ff88" style="animation-delay:0.75s"/>
+      <rect class="eq" x="66"  y="0" width="5" height="22" rx="2" fill="#00e5ff" style="animation-delay:0.9s"/>
+      <rect class="eq" x="77"  y="0" width="5" height="38" rx="2" fill="#ff2e97" style="animation-delay:1.05s"/>
+      <rect class="eq" x="88"  y="0" width="5" height="28" rx="2" fill="#00ff88" style="animation-delay:1.2s"/>
+      <rect class="eq" x="99"  y="0" width="5" height="40" rx="2" fill="#00e5ff" style="animation-delay:0.2s"/>
+      <rect class="eq" x="110" y="0" width="5" height="20" rx="2" fill="#00ff88" style="animation-delay:0.5s"/>
+      <rect class="eq" x="121" y="0" width="5" height="32" rx="2" fill="#ff2e97" style="animation-delay:0.8s"/>
+      <rect class="eq" x="132" y="0" width="5" height="44" rx="2" fill="#00e5ff" style="animation-delay:1.1s"/>
+      <rect class="eq" x="143" y="0" width="5" height="26" rx="2" fill="#00ff88" style="animation-delay:0.35s"/>
+      <rect class="eq" x="154" y="0" width="5" height="36" rx="2" fill="#00e5ff" style="animation-delay:0.65s"/>
+      <rect class="eq" x="165" y="0" width="5" height="18" rx="2" fill="#00ff88" style="animation-delay:0.95s"/>
+    </g>
+
+    <!-- Subtle Hex Accent Bar -->
+    <text class="mono" x="228" y="212" font-size="11" fill="#30363d" letter-spacing="2">0x54 0x50 // NEON_CORE</text>
+
+    <!-- RIGHT: Holographic Spinning Cyber-Core -->
+    <g filter="url(#glow)">
+      <!-- Outer dashed HUD ring -->
+      <circle class="spinCW" cx="705" cy="128" r="82" fill="none" stroke="url(#ringGrad1)" stroke-width="1.8" stroke-dasharray="18 10 6 10" opacity="0.85"/>
+      <!-- Mid counter-rotating tech ring -->
+      <circle class="spinCCW" cx="705" cy="128" r="64" fill="none" stroke="url(#ringGrad2)" stroke-width="2.2" stroke-dasharray="44 18 12 18"/>
+      <!-- Tilted Neon Orbits -->
+      <g class="spinCW">
+        <ellipse cx="705" cy="128" rx="74" ry="26" fill="none" stroke="#00ff88" stroke-opacity="0.55" stroke-width="1.4" transform="rotate(30 705 128)"/>
+        <circle cx="769" cy="165" r="3.5" fill="#00ff88"/>
+      </g>
+      <g class="spinCCW">
+        <ellipse cx="705" cy="128" rx="74" ry="26" fill="none" stroke="#00e5ff" stroke-opacity="0.6" stroke-width="1.4" transform="rotate(-30 705 128)"/>
+        <circle cx="641" cy="165" r="3.5" fill="#00e5ff"/>
+      </g>
+      <g class="spinFast">
+        <ellipse cx="705" cy="128" rx="52" ry="18" fill="none" stroke="#ff2e97" stroke-opacity="0.55" stroke-width="1.2" transform="rotate(90 705 128)"/>
+        <circle cx="705" cy="76" r="3" fill="#ff2e97"/>
+      </g>
+
+      <!-- Glowing Center Core -->
+      <circle class="pulseCore" cx="705" cy="128" r="24" fill="#00ff88" fill-opacity="0.14" stroke="#00ff88" stroke-width="1.8" filter="url(#bigGlow)"/>
+      <text class="mono" x="705" y="134" text-anchor="middle" font-size="16" font-weight="800" fill="#e6edf3" letter-spacing="1.5">TP</text>
+    </g>
+
+    <!-- Corner HUD Brackets -->
+    <g fill="none" stroke="#00e5ff" stroke-opacity="0.65" stroke-width="2">
+      <path d="M 14 54 L 14 44 L 24 44"/>
+      <path d="M 886 54 L 886 44 L 876 44"/>
+      <path d="M 14 226 L 14 236 L 24 236"/>
+      <path d="M 886 226 L 886 236 L 876 236"/>
+    </g>
+
+    <!-- Scanline & Outer Border -->
+    <rect width="900" height="250" fill="url(#scan)"/>
+    <rect x="0.5" y="0.5" width="899" height="249" rx="10" fill="none" stroke="#30363d" stroke-width="1"/>
+  </g>
+</svg>
