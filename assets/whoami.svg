@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 76" width="900" height="76" role="img" aria-label="tp@github whoami">
+  <defs>
+    <clipPath id="cmdClip">
+      <rect class="typeCmd" x="126" y="14" width="0" height="24"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace;
+      font-size: 14.5px;
+    }
+
+    /* Type "whoami" (6 chars ~ 54px) */
+    .typeCmd {
+      animation: typeWhoami 7s linear infinite;
+    }
+    @keyframes typeWhoami {
+      0%, 6%     { width: 0px; }
+      24%        { width: 64px; }
+      94%        { width: 64px; }
+      97%, 100%  { width: 0px; }
+    }
+
+    /* Reveal "Pham Van Thanh" right after command finishes */
+    .outText {
+      opacity: 0;
+      animation: showOut 7s step-end infinite;
+    }
+    @keyframes showOut {
+      0%, 28%    { opacity: 0; }
+      29%, 94%   { opacity: 1; }
+      95%, 100%  { opacity: 0; }
+    }
+
+    .cursorCmd {
+      animation: curCmd 7s linear infinite;
+    }
+    @keyframes curCmd {
+      0%, 6%     { transform: translateX(0px); opacity: 1; }
+      24%        { transform: translateX(55px); opacity: 1; }
+      28%        { transform: translateX(55px); opacity: 1; }
+      29%, 100%  { transform: translateX(55px); opacity: 0; }
+    }
+
+    .cursorEnd {
+      opacity: 0;
+      animation: curEnd 7s step-end infinite;
+    }
+    @keyframes curEnd {
+      0%, 29%    { opacity: 0; }
+      30%, 37%   { opacity: 1; }
+      38%, 45%   { opacity: 0; }
+      46%, 53%   { opacity: 1; }
+      54%, 61%   { opacity: 0; }
+      62%, 69%   { opacity: 1; }
+      70%, 77%   { opacity: 0; }
+      78%, 85%   { opacity: 1; }
+      86%, 93%   { opacity: 0; }
+      94%, 100%  { opacity: 0; }
+    }
+  </style>
+
+  <!-- GitHub-native dark code block container -->
+  <rect x="0.5" y="0.5" width="899" height="75" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Line 1: tp@github:~$ whoami -->
+  <g class="mono" transform="translate(18, 31)">
+    <text x="0" y="0" font-weight="700">
+      <tspan fill="#3fb950">tp</tspan><tspan fill="#6e7681">@</tspan><tspan fill="#39c5cf">github</tspan><tspan fill="#e6edf3">:</tspan><tspan fill="#f778ba">~</tspan><tspan fill="#e6edf3">$</tspan>
+    </text>
+  </g>
+  <g clip-path="url(#cmdClip)">
+    <text class="mono" x="126" y="31" fill="#e6edf3" font-weight="600">whoami</text>
+  </g>
+  <rect class="cursorCmd" x="126" y="18" width="8" height="15" fill="#00ff88"/>
+
+  <!-- Line 2: Pham Van Thanh -->
+  <text class="mono outText" x="18" y="56" fill="#00ff88" font-weight="700">Pham Van Thanh</text>
+  <rect class="cursorEnd" x="148" y="43" width="8" height="15" fill="#00ff88"/>
+</svg>
