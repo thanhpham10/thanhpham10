@@ -125,9 +125,7 @@
 
   <!-- Line 2: Output of whoami -->
   <text class="mono out1" x="18" y="56">
-    <tspan fill="#00ff88" font-weight="700">thanhpham10</tspan>
-    <tspan fill="#6e7681"> // </tspan>
-    <tspan fill="#00e5ff" font-weight="600">Full-stack &amp; AI Builder</tspan>
+    <tspan fill="#00ff88" font-weight="700">Pham Van Thanh</tspan>
   </text>
 
   <!-- Line 3: Prompt + typed "ls ~/stack" -->
