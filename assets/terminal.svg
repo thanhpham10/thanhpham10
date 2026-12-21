@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 132" width="900" height="132" role="img" aria-label="tp@github Linux Terminal Typing Animation">
   <defs>
     <clipPath id="cmd1Clip">
-      <rect class="type1" x="136" y="14" width="0" height="24"/>
+      <rect class="type1" x="124" y="14" width="0" height="24"/>
     </clipPath>
     <clipPath id="cmd2Clip">
-      <rect class="type2" x="136" y="68" width="0" height="24"/>
+      <rect class="type2" x="124" y="68" width="0" height="24"/>
     </clipPath>
   </defs>
 
@@ -119,9 +119,9 @@
     </text>
   </g>
   <g clip-path="url(#cmd1Clip)">
-    <text class="mono" x="136" y="32" fill="#e6edf3" font-weight="600">whoami</text>
+    <text class="mono" x="124" y="32" fill="#e6edf3" font-weight="600">whoami</text>
   </g>
-  <rect class="cursor1" x="136" y="19" width="8" height="15" fill="#00ff88"/>
+  <rect class="cursor1" x="124" y="19" width="8" height="15" fill="#00ff88"/>
 
   <!-- Line 2: Output of whoami -->
   <text class="mono out1" x="18" y="56">
@@ -135,9 +135,9 @@
     </text>
   </g>
   <g clip-path="url(#cmd2Clip)">
-    <text class="mono" x="136" y="86" fill="#e6edf3" font-weight="600">ls ~/stack</text>
+    <text class="mono" x="124" y="86" fill="#e6edf3" font-weight="600">ls ~/stack</text>
   </g>
-  <rect class="cursor2" x="136" y="73" width="8" height="15" fill="#00ff88"/>
+  <rect class="cursor2" x="124" y="73" width="8" height="15" fill="#00ff88"/>
 
   <!-- Line 4: Output of ls ~/stack -->
   <text class="mono out2" x="18" y="110">

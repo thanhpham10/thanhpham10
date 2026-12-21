@@ -174,7 +174,7 @@ async function main() {
   const prompt = `${C.green}tp${C.dim}@${C.cyan}github${C.reset}:${C.magenta}~${C.reset}$`;
 
   const mainBlock = [
-    `<img src="./assets/terminal.svg" width="100%" alt="tp@github Linux Terminal" />`,
+    `<img src="./assets/terminal.svg?v=2" width="100%" alt="tp@github Linux Terminal" />`,
     "",
     "```ansi",
     `${C.magenta}▸ ngôn ngữ${C.reset}`,

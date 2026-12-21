@@ -1,5 +1,5 @@
 <!-- PROFILE:START -->
-<img src="./assets/terminal.svg" width="100%" alt="tp@github Linux Terminal" />
+<img src="./assets/terminal.svg?v=2" width="100%" alt="tp@github Linux Terminal" />
 
 ```ansi
 [1;35m▸ ngôn ngữ[0m
