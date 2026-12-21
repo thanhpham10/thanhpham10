@@ -187,7 +187,7 @@ async function main() {
     `  <img src="https://skillicons.dev/icons?i=${iconQuery}&perline=10&theme=dark" alt="Ngôn ngữ lập trình & hệ thống" />`,
     "</picture>",
     "",
-    `<img src="./assets/line.svg" width="100%" alt="neon line" />`,
+    `<img src="./assets/arcade.svg" width="100%" alt="Neon Space Invaders" />`,
     "",
     "```ansi",
     `${C.cyan}▸ dự án${C.reset}`,
@@ -195,6 +195,12 @@ async function main() {
     "```",
     "",
     featuredRepos.map((r) => `[${r.name}](${r.url})`).join(" · "),
+    "",
+    "<picture>",
+    `  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${USERNAME}/${USERNAME}/output/github-snake-dark.svg" />`,
+    `  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/${USERNAME}/${USERNAME}/output/github-snake.svg" />`,
+    `  <img src="https://raw.githubusercontent.com/${USERNAME}/${USERNAME}/output/github-snake-dark.svg" width="100%" alt="Neon Contribution Snake" />`,
+    "</picture>",
   ].join("\n");
 
   const readmePath = path.resolve(process.cwd(), "README.md");
