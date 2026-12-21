@@ -129,10 +129,19 @@ async function main() {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6);
 
-  const iconSlugs = sortedLangs
-    .map(([name]) => SKILL_ICON_MAP[name])
-    .filter(Boolean);
-  const iconQuery = iconSlugs.join(",") || "ts,js,py";
+  const iconSlugs = [
+    ...new Set([
+      ...sortedLangs.map(([name]) => SKILL_ICON_MAP[name]).filter(Boolean),
+      "py",
+      "c",
+      "html",
+      "css",
+      "linux",
+      "bash",
+      "kali",
+    ]),
+  ];
+  const iconQuery = iconSlugs.join(",");
 
   const langLines = sortedLangs.slice(0, 5).map(([name, bytes], idx) => {
     const ratio = bytes / totalBytes;
@@ -152,14 +161,9 @@ async function main() {
   const prompt = `${C.green}tp${C.dim}@${C.cyan}github${C.reset}:${C.magenta}~${C.reset}$`;
 
   const mainBlock = [
-    `<a href="https://github.com/${USERNAME}">`,
-    `  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=15&duration=2400&pause=1100&color=00FF88&vCenter=true&width=520&height=28&lines=tp%40github%3A~%24+whoami+%E2%86%92+thanhpham10;tp%40github%3A~%24+ls+~%2Flanguages;tp%40github%3A~%24+ls+~%2Fprojects" alt="tp@github typing" />`,
-    `</a>`,
+    `<img src="./assets/terminal.svg" width="100%" alt="tp@github Linux Terminal" />`,
     "",
     "```ansi",
-    `${prompt} whoami`,
-    `${C.green}thanhpham10${C.reset} ${C.dim}//${C.reset} ${C.cyan}Full-stack & AI Builder${C.reset}`,
-    "",
     `${C.magenta}▸ ngôn ngữ${C.reset}`,
     ...langLines,
     "```",
@@ -167,7 +171,7 @@ async function main() {
     "<picture>",
     `  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=${iconQuery}&theme=dark" />`,
     `  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=${iconQuery}&theme=light" />`,
-    `  <img src="https://skillicons.dev/icons?i=${iconQuery}&theme=dark" height="36" alt="Ngôn ngữ lập trình" />`,
+    `  <img src="https://skillicons.dev/icons?i=${iconQuery}&theme=dark" height="40" alt="Ngôn ngữ & hệ thống" />`,
     "</picture>",
     "",
     `<img src="./assets/line.svg" width="100%" alt="neon line" />`,

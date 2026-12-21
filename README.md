@@ -1,12 +1,7 @@
 <!-- PROFILE:START -->
-<a href="https://github.com/thanhpham10">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=15&duration=2400&pause=1100&color=00FF88&vCenter=true&width=520&height=28&lines=tp%40github%3A~%24+whoami+%E2%86%92+thanhpham10;tp%40github%3A~%24+ls+~%2Flanguages;tp%40github%3A~%24+ls+~%2Fprojects" alt="tp@github typing" />
-</a>
+<img src="./assets/terminal.svg" width="100%" alt="tp@github Linux Terminal" />
 
 ```ansi
-[1;32mtp[90m@[1;36mgithub[0m:[1;35m~[0m$ whoami
-[1;32mthanhpham10[0m [90m//[0m [1;36mFull-stack & AI Builder[0m
-
 [1;35m▸ ngôn ngữ[0m
   [1;36mTypeScript   [0m [90m[[0m[1;36m████████[0m[90m░░░░░░░░░░░░[0m[90m][0m [1;36m 40.5%[0m
   [1;33mJavaScript   [0m [90m[[0m[1;33m█████[0m[90m░░░░░░░░░░░░░░░[0m[90m][0m [1;33m 25.2%[0m
@@ -16,9 +11,9 @@
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,latex,html,py,css&theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,latex,html,py,css&theme=light" />
-  <img src="https://skillicons.dev/icons?i=ts,js,latex,html,py,css&theme=dark" height="36" alt="Ngôn ngữ lập trình" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,linux,bash,kali&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,linux,bash,kali&theme=light" />
+  <img src="https://skillicons.dev/icons?i=ts,js,latex,html,py,css,c,linux,bash,kali&theme=dark" height="40" alt="Ngôn ngữ & hệ thống" />
 </picture>
 
 <img src="./assets/line.svg" width="100%" alt="neon line" />
