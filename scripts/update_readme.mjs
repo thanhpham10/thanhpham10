@@ -34,6 +34,16 @@ const LANG_COLORS = {
   CSS: C.magenta,
 };
 
+const SKILL_ICON_MAP = {
+  TypeScript: "ts",
+  JavaScript: "js",
+  TeX: "latex",
+  HTML: "html",
+  Python: "py",
+  CSS: "css",
+  Dockerfile: "docker",
+};
+
 const PROJECT_NOTES = {
   gt1: "Cẩm nang Giải Tích 1 · LaTeX & học liệu tương tác",
   backendstudy: "StudyPartner · tìm bạn học real-time (chat, video, Docker)",
@@ -117,9 +127,14 @@ async function main() {
   const palette = [C.cyan, C.green, C.magenta, C.yellow, C.blue];
   const sortedLangs = [...langBytes.entries()]
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 5);
+    .slice(0, 6);
 
-  const langLines = sortedLangs.map(([name, bytes], idx) => {
+  const iconSlugs = sortedLangs
+    .map(([name]) => SKILL_ICON_MAP[name])
+    .filter(Boolean);
+  const iconQuery = iconSlugs.join(",") || "ts,js,py";
+
+  const langLines = sortedLangs.slice(0, 5).map(([name, bytes], idx) => {
     const ratio = bytes / totalBytes;
     const color = LANG_COLORS[name] || palette[idx % palette.length];
     const pct = (ratio * 100).toFixed(1).padStart(5, " ");
@@ -137,13 +152,27 @@ async function main() {
   const prompt = `${C.green}tp${C.dim}@${C.cyan}github${C.reset}:${C.magenta}~${C.reset}$`;
 
   const mainBlock = [
+    `<a href="https://github.com/${USERNAME}">`,
+    `  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=15&duration=2400&pause=1100&color=00FF88&vCenter=true&width=520&height=28&lines=tp%40github%3A~%24+whoami+%E2%86%92+thanhpham10;tp%40github%3A~%24+ls+~%2Flanguages;tp%40github%3A~%24+ls+~%2Fprojects" alt="tp@github typing" />`,
+    `</a>`,
+    "",
     "```ansi",
     `${prompt} whoami`,
     `${C.green}thanhpham10${C.reset} ${C.dim}//${C.reset} ${C.cyan}Full-stack & AI Builder${C.reset}`,
     "",
     `${C.magenta}▸ ngôn ngữ${C.reset}`,
     ...langLines,
+    "```",
     "",
+    "<picture>",
+    `  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=${iconQuery}&theme=dark" />`,
+    `  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=${iconQuery}&theme=light" />`,
+    `  <img src="https://skillicons.dev/icons?i=${iconQuery}&theme=dark" height="36" alt="Ngôn ngữ lập trình" />`,
+    "</picture>",
+    "",
+    `<img src="./assets/line.svg" width="100%" alt="neon line" />`,
+    "",
+    "```ansi",
     `${C.cyan}▸ dự án${C.reset}`,
     ...projectLines,
     "```",
