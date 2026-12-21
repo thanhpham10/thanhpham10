@@ -15,6 +15,33 @@ const headers = {
   Accept: "application/vnd.github+json",
 };
 
+const C = {
+  reset: "\u001b[0m",
+  green: "\u001b[1;32m",
+  cyan: "\u001b[1;36m",
+  magenta: "\u001b[1;35m",
+  yellow: "\u001b[1;33m",
+  blue: "\u001b[1;34m",
+  dim: "\u001b[90m",
+};
+
+const LANG_COLORS = {
+  TypeScript: C.cyan,
+  JavaScript: C.yellow,
+  Python: C.green,
+  TeX: C.magenta,
+  HTML: C.blue,
+  CSS: C.magenta,
+};
+
+const PROJECT_NOTES = {
+  gt1: "Cẩm nang Giải Tích 1 · LaTeX & học liệu tương tác",
+  backendstudy: "StudyPartner · tìm bạn học real-time (chat, video, Docker)",
+  "ytb-downloader-vibe": "YouTube MP3 Downloader · app desktop tải đa luồng",
+  "ytb-downloader": "Web YouTube Downloader · Next.js & vibe coding",
+  encode_decode_app: "Công cụ mã hóa / giải mã viết bằng Python",
+};
+
 async function graphql(query, variables = {}) {
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
@@ -27,39 +54,9 @@ async function graphql(query, variables = {}) {
   return json.data;
 }
 
-function formatUptime(createdAtIso) {
-  const start = new Date(createdAtIso);
-  const now = new Date();
-  let years = now.getUTCFullYear() - start.getUTCFullYear();
-  let months = now.getUTCMonth() - start.getUTCMonth();
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-  const mm = String(start.getUTCMonth() + 1).padStart(2, "0");
-  const yyyy = start.getUTCFullYear();
-  const parts = [];
-  if (years > 0) parts.push(`${years} năm`);
-  if (months > 0) parts.push(`${months} tháng`);
-  return `${parts.join(" ") || "mới tạo"} (từ ${mm}/${yyyy})`;
-}
-
-function formatTimestampVN(date = new Date()) {
-  const vn = new Date(date.getTime() + 7 * 60 * 60 * 1000);
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${vn.getUTCFullYear()}-${pad(vn.getUTCMonth() + 1)}-${pad(vn.getUTCDate())} ${pad(vn.getUTCHours())}:${pad(vn.getUTCMinutes())} +07`;
-}
-
-const C = {
-  reset: "\u001b[0m",
-  boldGreen: "\u001b[1;32m",
-  green: "\u001b[32m",
-  dim: "\u001b[90m",
-};
-
-function makeBar(ratio, width = 20) {
-  const filled = Math.round(ratio * width);
-  const done = `${C.boldGreen}${"█".repeat(filled)}${C.reset}`;
+function makeBar(ratio, color, width = 20) {
+  const filled = Math.max(1, Math.round(ratio * width));
+  const done = `${color}${"█".repeat(filled)}${C.reset}`;
   const rest = `${C.dim}${"░".repeat(width - filled)}${C.reset}`;
   return `${C.dim}[${C.reset}${done}${rest}${C.dim}]${C.reset}`;
 }
@@ -85,14 +82,12 @@ async function main() {
   const data = await graphql(
     `query($login: String!) {
       user(login: $login) {
-        login
-        createdAt
-        followers { totalCount }
-        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-          totalCount
+        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: { field: PUSHED_AT, direction: DESC }) {
           nodes {
             name
-            stargazerCount
+            description
+            url
+            primaryLanguage { name }
             languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
               edges {
                 size
@@ -101,26 +96,17 @@ async function main() {
             }
           }
         }
-        allPublicRepos: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) {
-          totalCount
-        }
-        contributionsCollection {
-          totalCommitContributions
-          contributionCalendar {
-            totalContributions
-          }
-        }
       }
     }`,
     { login: USERNAME }
   );
 
-  const u = data.user;
-  const langBytes = new Map();
-  let totalStars = 0;
+  const repos = data.user.repositories.nodes.filter(
+    (r) => r.name !== USERNAME && r.languages.edges.length > 0
+  );
 
-  for (const repo of u.repositories.nodes) {
-    totalStars += repo.stargazerCount;
+  const langBytes = new Map();
+  for (const repo of repos) {
     for (const edge of repo.languages.edges) {
       const name = edge.node.name;
       langBytes.set(name, (langBytes.get(name) || 0) + edge.size);
@@ -128,66 +114,46 @@ async function main() {
   }
 
   const totalBytes = [...langBytes.values()].reduce((a, b) => a + b, 0) || 1;
+  const palette = [C.cyan, C.green, C.magenta, C.yellow, C.blue];
   const sortedLangs = [...langBytes.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5);
 
-  const top3 = sortedLangs.slice(0, 3).map(([name]) => name).join(" · ") || "—";
-  const uptime = formatUptime(u.createdAt);
-  const contribs = u.contributionsCollection.contributionCalendar.totalContributions;
-  const commits = u.contributionsCollection.totalCommitContributions;
-  const publicRepos = u.allPublicRepos.totalCount;
-  const followers = u.followers.totalCount;
-
-  const prompt = `${C.boldGreen}tp@github${C.reset}:${C.green}~${C.reset}$`;
-
-  const fetchBlock = [
-    "```ansi",
-    `${prompt} whoami`,
-    `${C.boldGreen}${USERNAME}${C.reset}`,
-    "",
-    `${prompt} fastfetch --minimal`,
-    `${C.boldGreen}  _____ ____ ${C.reset}     ${C.boldGreen}tp${C.reset}@${C.green}github${C.reset}`,
-    `${C.boldGreen} |_   _|  _ \\${C.reset}     ${C.dim}───────────────────────────────${C.reset}`,
-    `${C.boldGreen}   | | | |_) |${C.reset}    ${C.green}vai trò   ${C.dim}:${C.reset} Full-stack & AI Builder`,
-    `${C.boldGreen}   | | |  __/ ${C.reset}    ${C.green}ngôn ngữ  ${C.dim}:${C.reset} ${top3}`,
-    `${C.boldGreen}   |_| |_|    ${C.reset}    ${C.green}uptime    ${C.dim}:${C.reset} ${uptime}`,
-    `                  ${C.green}đóng góp  ${C.dim}:${C.reset} ${C.boldGreen}${contribs}${C.reset} trong năm qua`,
-    `                  ${C.green}kho mã    ${C.dim}:${C.reset} ${C.boldGreen}${publicRepos}${C.reset} công khai`,
-    `                  ${C.green}trạng thái${C.dim}:${C.reset} ${C.boldGreen}●${C.reset} đang code & thử nghiệm`,
-    "",
-    `${prompt} ls -la ~`,
-    `${C.dim}-rw-r--r--  tp${C.reset}  ${C.green}about.txt${C.reset}`,
-    `${C.dim}-rw-r--r--  tp${C.reset}  ${C.green}stats.log${C.reset}`,
-    "```",
-  ].join("\n");
-
-  const langLines = sortedLangs.map(([name, bytes]) => {
+  const langLines = sortedLangs.map(([name, bytes], idx) => {
     const ratio = bytes / totalBytes;
+    const color = LANG_COLORS[name] || palette[idx % palette.length];
     const pct = (ratio * 100).toFixed(1).padStart(5, " ");
-    return `  ${name.padEnd(13, " ")} ${makeBar(ratio)} ${C.green}${pct}%${C.reset}`;
+    return `  ${color}${name.padEnd(13, " ")}${C.reset} ${makeBar(ratio, color)} ${color}${pct}%${C.reset}`;
   });
 
-  const statsBlock = [
+  const featuredRepos = repos.slice(0, 5);
+  const projectLines = featuredRepos.map((repo, idx) => {
+    const lang = repo.primaryLanguage?.name || "Code";
+    const color = LANG_COLORS[lang] || palette[idx % palette.length];
+    const note = PROJECT_NOTES[repo.name] || repo.description || "Dự án cá nhân";
+    return `  ${C.green}▸${C.reset} ${color}${repo.name.padEnd(20, " ")}${C.reset} ${C.dim}[${lang.padEnd(10, " ")}]${C.reset} ${note}`;
+  });
+
+  const prompt = `${C.green}tp${C.dim}@${C.cyan}github${C.reset}:${C.magenta}~${C.reset}$`;
+
+  const mainBlock = [
     "```ansi",
-    `${C.dim}# cập nhật: ${formatTimestampVN()}${C.reset}`,
+    `${prompt} whoami`,
+    `${C.green}thanhpham10${C.reset} ${C.dim}//${C.reset} ${C.cyan}Full-stack & AI Builder${C.reset}`,
     "",
-    `${C.boldGreen}tổng quan${C.reset}`,
-    `  ${C.dim}kho mã công khai  :${C.reset} ${C.boldGreen}${publicRepos}${C.reset}`,
-    `  ${C.dim}đóng góp (1 năm)  :${C.reset} ${C.boldGreen}${contribs}${C.reset}`,
-    `  ${C.dim}commit (1 năm)    :${C.reset} ${C.boldGreen}${commits}${C.reset}`,
-    `  ${C.dim}lượt sao          :${C.reset} ${totalStars}`,
-    `  ${C.dim}người theo dõi    :${C.reset} ${followers}`,
-    "",
-    `${C.boldGreen}ngôn ngữ chính${C.reset}`,
+    `${C.magenta}▸ ngôn ngữ${C.reset}`,
     ...langLines,
+    "",
+    `${C.cyan}▸ dự án${C.reset}`,
+    ...projectLines,
     "```",
+    "",
+    featuredRepos.map((r) => `[${r.name}](${r.url})`).join(" · "),
   ].join("\n");
 
   const readmePath = path.resolve(process.cwd(), "README.md");
   let readme = fs.readFileSync(readmePath, "utf8");
-  readme = replaceBlock(readme, "FETCH", fetchBlock);
-  readme = replaceBlock(readme, "STATS", statsBlock);
+  readme = replaceBlock(readme, "PROFILE", mainBlock);
   fs.writeFileSync(readmePath, readme, "utf8");
   console.log("README.md updated successfully.");
 }
