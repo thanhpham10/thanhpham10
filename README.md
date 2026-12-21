@@ -9,7 +9,7 @@ tp@github:~$ fastfetch --minimal
    | | | |_) |    vai trò   : Full-stack & AI Builder
    | | |  __/     ngôn ngữ  : TypeScript · JavaScript · TeX
    |_| |_|        uptime    : 5 năm 2 tháng (từ 10/2021)
-                  đóng góp  : 29 trong năm qua
+                  đóng góp  : 30 trong năm qua
                   kho mã    : 12 công khai
                   trạng thái: đang code & thử nghiệm
 
@@ -40,15 +40,15 @@ github: https://github.com/thanhpham10
 
 tổng quan
   kho mã công khai  : 12
-  đóng góp (1 năm)  : 29
-  commit (1 năm)    : 23
+  đóng góp (1 năm)  : 30
+  commit (1 năm)    : 24
   lượt sao          : 0
   người theo dõi    : 2
 
 ngôn ngữ chính
-  TypeScript    [████████░░░░░░░░░░░░]  40.5%
-  JavaScript    [█████░░░░░░░░░░░░░░░]  25.2%
-  TeX           [█████░░░░░░░░░░░░░░░]  24.0%
+  TypeScript    [████████░░░░░░░░░░░░]  40.2%
+  JavaScript    [█████░░░░░░░░░░░░░░░]  25.7%
+  TeX           [█████░░░░░░░░░░░░░░░]  23.8%
   HTML          [█░░░░░░░░░░░░░░░░░░░]   4.0%
   Python        [█░░░░░░░░░░░░░░░░░░░]   3.1%
 ```
