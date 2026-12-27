@@ -5,7 +5,7 @@
 
 <img src="./assets/dashboard.svg" width="100%" alt="Ngôn ngữ & Dự án" />
 
-[blog](https://github.com/thanhpham10/blog) · [gt1](https://github.com/thanhpham10/gt1) · [ytb-downloader-vibe](https://github.com/thanhpham10/ytb-downloader-vibe) · [ytb-downloader](https://github.com/thanhpham10/ytb-downloader) · [backendstudy](https://github.com/thanhpham10/backendstudy)
+[blog](https://github.com/thanhpham10/blog) · [ytb-downloader-vibe](https://github.com/thanhpham10/ytb-downloader-vibe) · [gt1](https://github.com/thanhpham10/gt1) · [ytb-downloader](https://github.com/thanhpham10/ytb-downloader) · [backendstudy](https://github.com/thanhpham10/backendstudy)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts%2Cjs%2Clatex%2Chtml%2Cpy%2Cc%2Ccpp%2Ccs%2Cjava%2Cgo%2Crust%2Cphp%2Cruby%2Cswift%2Ckotlin%2Ccss%2Clinux%2Cbash%2Ckali%2Cpowershell&perline=10&theme=dark" />
